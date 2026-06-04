@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>毛孩健康守护 | 新手宠物健康管理</title>
+
+  <!-- FontAwesome 图标库 CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ==================== 顶部 Header ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-icon-wrap">
+        <i class="fa-solid fa-shield-dog header-icon"></i>
+      </div>
+      <div class="header-text">
+        <h1 class="app-title">毛孩健康守护</h1>
+        <p class="app-subtitle">🐾 陪伴每一只毛孩健康成长 🐾</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主内容容器 ==================== -->
+  <main class="main-container">
+
+    <!-- 第一部分：创建宠物档案表单 -->
+    <section class="card creation-card" aria-labelledby="creationTitle">
+      <div class="card-header">
+        <h2 class="card-title" id="creationTitle">
+          <i class="fa-solid fa-paw card-title-icon"></i>
+          创建毛孩档案
+        </h2>
+        <p class="card-desc">填写信息，为你的毛孩开启专属健康守护</p>
+      </div>
+
+      <form id="petForm" class="pet-form" novalidate>
+        <!-- 宠物名字 -->
+        <div class="form-group">
+          <label for="petName" class="form-label">
+            <i class="fa-solid fa-tag label-icon"></i> 宠物名字
+          </label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-pen input-prefix"></i>
+            <input
+              type="text"
+              id="petName"
+              class="form-input"
+              placeholder="给你的毛孩取个温暖的名字吧"
+              maxlength="20"
+              required
+              autocomplete="off"
+            >
+          </div>
+          <span class="form-hint">最多 20 个字</span>
+        </div>
+
+        <!-- 宠物类型（单选：猫 / 狗） -->
+        <div class="form-group">
+          <span class="form-label">
+            <i class="fa-solid fa-paw label-icon"></i> 宠物类型
+          </span>
+          <div class="radio-group">
+            <label class="radio-card">
+              <input type="radio" name="petType" value="cat" checked>
+              <span class="radio-visual">
+                <i class="fa-solid fa-cat radio-icon"></i>
+                <span class="radio-text">猫咪</span>
+              </span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="petType" value="dog">
+              <span class="radio-visual">
+                <i class="fa-solid fa-dog radio-icon"></i>
+                <span class="radio-text">狗狗</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 当前月龄（数字 1-12） -->
+        <div class="form-group">
+          <label for="petAge" class="form-label">
+            <i class="fa-solid fa-cake-candles label-icon"></i> 当前月龄
+          </label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-calendar-days input-prefix"></i>
+            <input
+              type="number"
+              id="petAge"
+              class="form-input"
+              min="1"
+              max="12"
+              placeholder="1 - 12 个月"
+              required
+            >
+          </div>
+          <span class="form-hint">请输入 1 至 12 之间的月龄</span>
+        </div>
+
+        <!-- 肠胃敏感状态 -->
+        <div class="form-group form-group-checkbox">
+          <label class="checkbox-label" for="sensitiveStomach">
+            <input type="checkbox" id="sensitiveStomach">
+            <span class="checkbox-visual">
+              <i class="fa-solid fa-check checkbox-icon"></i>
+            </span>
+            <span class="checkbox-text">
+              <i class="fa-solid fa-heart-circle-exclamation"></i>
+              肠胃敏感<small>（需特殊饮食关怀与低敏食谱）</small>
+            </span>
+          </label>
+        </div>
+
+        <!-- 提交按钮 -->
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          <i class="fa-solid fa-heart-circle-plus btn-icon"></i>
+          加入守护档案
+        </button>
+      </form>
+    </section>
+
+    <!-- 第二部分：多宠物下拉切换菜单 -->
+    <section class="card switcher-card" id="switcherCard" aria-labelledby="switcherTitle">
+      <div class="card-header">
+        <h2 class="card-title" id="switcherTitle">
+          <i class="fa-solid fa-list-ul card-title-icon"></i>
+          切换守护对象
+        </h2>
+      </div>
+      <div class="switcher-container">
+        <div class="select-wrapper">
+          <i class="fa-solid fa-chevron-down select-arrow"></i>
+          <select id="petSwitcher" class="pet-switcher" aria-label="选择已创建的宠物">
+            <option value="">-- 请先创建你的毛孩档案 --</option>
+          </select>
+        </div>
+        <button class="btn btn-danger btn-small" id="deletePetBtn" title="删除当前宠物档案">
+          <i class="fa-solid fa-trash-can"></i> 删除当前档案
+        </button>
+      </div>
+    </section>
+
+    <!-- 第三部分：动态内容展示区 -->
+    <section class="card content-card" id="contentCard" aria-labelledby="contentTitle" style="display:none;">
+      <!-- 宠物信息头部 -->
+      <div class="pet-info-header" id="petInfoHeader">
+        <!-- JS 动态渲染：头像图标、名字、类型、月龄、肠胃标签 -->
+      </div>
+
+      <!-- Tab 导航栏 -->
+      <nav class="tab-nav" id="tabNav">
+        <button class="tab-btn active" data-tab="timeline">
+          <i class="fa-solid fa-flag-checkered tab-icon"></i>
+          <span>成长关卡</span>
+        </button>
+        <button class="tab-btn" data-tab="recipes">
+          <i class="fa-solid fa-bowl-food tab-icon"></i>
+          <span>食谱推荐</span>
+        </button>
+        <button class="tab-btn" data-tab="troubleshooting">
+          <i class="fa-solid fa-shield-haltered tab-icon"></i>
+          <span>异常排雷</span>
+        </button>
+      </nav>
+
+      <!-- Tab 内容面板 -->
+      <div class="tab-content" id="tabContent">
+        <!-- JS 动态渲染 -->
+      </div>
+    </section>
+
+    <!-- 空状态提示 -->
+    <section class="card empty-state" id="emptyState" aria-labelledby="emptyTitle">
+      <div class="empty-content">
+        <div class="empty-icon-wrap">
+          <i class="fa-solid fa-cat empty-icon"></i>
+          <i class="fa-solid fa-heart empty-heart"></i>
+          <i class="fa-solid fa-dog empty-icon"></i>
+        </div>
+        <h2 class="empty-title" id="emptyTitle">还没有毛孩档案哦 🐾</h2>
+        <p class="empty-desc">
+          请先在上方 <strong>"创建毛孩档案"</strong> 中填写信息，<br>
+          为你的毛孩开启专属健康守护之旅吧！
+        </p>
+        <div class="empty-steps">
+          <div class="empty-step">
+            <span class="step-num">1</span>
+            <span>填写名字与类型</span>
+          </div>
+          <div class="empty-step">
+            <span class="step-num">2</span>
+            <span>选择当前月龄</span>
+          </div>
+          <div class="empty-step">
+            <span class="step-num">3</span>
+            <span>点击"加入守护档案"</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 底部 Footer ==================== -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <p class="footer-text">
+        <i class="fa-solid fa-heart footer-heart"></i>
+        毛孩健康守护 &copy; 2026 — 用爱与科学守护每一个小生命
+        <i class="fa-solid fa-heart footer-heart"></i>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

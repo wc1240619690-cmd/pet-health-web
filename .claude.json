@@ -1,0 +1,80 @@
+{
+  "numStartups": 3,
+  "installMethod": "global",
+  "customApiKeyResponses": {
+    "approved": [
+      "4963bbb2d2606656d7b7",
+      "4e259c55f36d335e8e71"
+    ],
+    "rejected": []
+  },
+  "tipsHistory": {
+    "new-user-warmup": 1,
+    "plan-mode-for-complex-tasks": 2,
+    "terminal-setup": 3
+  },
+  "hasCompletedOnboarding": true,
+  "firstStartTime": "2026-06-03T05:34:22.340Z",
+  "opusProMigrationComplete": true,
+  "sonnet1m45MigrationComplete": true,
+  "seenNotifications": {},
+  "migrationVersion": 13,
+  "userID": "3cb1e1aa259ebd07d600f670c5aa853624441de06ea14313565b7876044b106e",
+  "lastReleaseNotesSeen": "2.1.161",
+  "projects": {
+    "C:/Users/ADMIN": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": false,
+      "projectOnboardingSeenCount": 1,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "exampleFiles": [],
+      "lastGracefulShutdown": false,
+      "lastVersionBase": "2.1.161",
+      "lastCost": 0,
+      "lastAPIDuration": 0,
+      "lastAPIDurationWithoutRetries": 0,
+      "lastToolDuration": 0,
+      "lastDuration": 353184,
+      "lastLinesAdded": 0,
+      "lastLinesRemoved": 0,
+      "lastTotalInputTokens": 0,
+      "lastTotalOutputTokens": 0,
+      "lastTotalCacheCreationInputTokens": 0,
+      "lastTotalCacheReadInputTokens": 0,
+      "lastTotalWebSearchRequests": 0,
+      "lastFpsAverage": 0.07,
+      "lastFpsLow1Pct": 116.04,
+      "lastModelUsage": {},
+      "lastSessionId": "f08a1d39-5f4b-4a66-8f29-a3f5e4e6b338",
+      "lastSessionMetrics": {
+        "frame_duration_ms_count": 25,
+        "frame_duration_ms_min": 0.11929999999847496,
+        "frame_duration_ms_max": 8.617799999999988,
+        "frame_duration_ms_avg": 1.2910839999968584,
+        "frame_duration_ms_p50": 0.6147000000000844,
+        "frame_duration_ms_p95": 5.38723999999997,
+        "frame_duration_ms_p99": 7.912535999999981
+      }
+    }
+  },
+  "officialMarketplaceAutoInstallAttempted": true,
+  "officialMarketplaceAutoInstalled": true,
+  "opus48LaunchSeenCount": 3,
+  "hasIdeOnboardingBeenShown": {
+    "vscode": true
+  },
+  "metricsStatusCache": {
+    "timestamp": 1780591857335
+  },
+  "tipLifetimeShownCounts": {
+    "new-user-warmup": 1,
+    "plan-mode-for-complex-tasks": 1,
+    "terminal-setup": 1
+  },
+  "showSpinnerTree": false
+}
