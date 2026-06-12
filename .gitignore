@@ -1,0 +1,6 @@
+﻿.claude/
+.impeccable/
+.agents/
+.scratch/
+skills-lock.json
+*.output
