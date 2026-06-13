@@ -45,9 +45,10 @@
   --color-info-text: #4A90C4;
   --color-age-text: #4A90C4;
 
-  /* --- 中性色（Apple 风格精密阶梯） --- */
-  --color-bg: #F5F1EE;
-  --color-bg-warm: #FAF7F5;
+  /* --- 中性色（Apple Health 风格精密阶梯） --- */
+  --color-bg: #F7F8FA;
+  --color-bg-warm: #F0F0F2;
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.04);
   --color-surface: #FFFFFF;
   --color-surface-glass: rgba(255, 255, 255, 0.72);
   --color-surface-glass-hover: rgba(255, 255, 255, 0.88);
@@ -117,6 +118,10 @@
   --glass-blur-chrome: saturate(180%) blur(20px);
   --glass-blur-overlay: saturate(200%) blur(30px);
 
+  /* --- Hero 身份卡 --- */
+  --hero-avatar-size: 96px;
+  --shadow-card-soft: 0 1px 2px rgba(0, 0, 0, 0.03), 0 2px 8px rgba(0, 0, 0, 0.04);
+
   /* --- 布局 --- */
   --max-width: 720px;
   --content-padding: clamp(12px, 3vw, 20px);
@@ -160,12 +165,6 @@ body {
   background: var(--color-bg);
   min-height: 100vh;
   min-height: 100dvh;
-  /* 暖色调微妙的基底渐变 — 向珊瑚色微偏，绝非通用暖黄 */
-  background-image:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 180, 160, 0.08) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 100% 80%, rgba(240, 180, 140, 0.06) 0%, transparent 50%),
-    radial-gradient(ellipse 50% 40% at 0% 60%, rgba(245, 160, 180, 0.05) 0%, transparent 50%);
-  background-attachment: fixed;
   padding-bottom: var(--tab-bar-height);
 }
 
@@ -329,7 +328,7 @@ body {
 
 .app-subtitle {
   font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
+  color: #999999;
   margin-top: 2px;
   letter-spacing: 0.5px;
 }
@@ -343,7 +342,7 @@ body {
   padding: var(--content-padding);
   display: flex;
   flex-direction: column;
-  gap: clamp(12px, 2.5vw, 18px);
+  gap: clamp(16px, 3vw, 24px);
   position: relative;
   min-height: 60vh;
 }
@@ -466,20 +465,14 @@ body {
    遵循 Functional Glass Rule：卡片区不使用 backdrop-filter
    ===================================================================== */
 .card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-sm);
+  background: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
   padding: clamp(16px, 3vw, 24px);
   transition:
     box-shadow var(--duration-normal) var(--ease-out),
-    transform var(--duration-normal) var(--ease-out),
-    border-color var(--duration-normal) var(--ease-out);
-}
-
-.card:hover {
-  box-shadow: var(--shadow-card-hover);
-  border-color: var(--color-border-strong);
+    transform var(--duration-normal) var(--ease-out);
 }
 
 .card-header {
@@ -488,8 +481,8 @@ body {
 
 .card-title {
   font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+  color: #333333;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -504,9 +497,144 @@ body {
 
 .card-desc {
   font-size: var(--font-size-sm);
-  color: var(--color-text-tertiary);
+  color: #999999;
   margin-top: 4px;
   padding-left: 4px;
+}
+
+/* =====================================================================
+   六-B、Hero 宠物身份卡（视觉锚点 — Apple Health 风格）
+   无硬边框，依靠留白和渐变背景建立层级
+   ===================================================================== */
+.hero-card {
+  background: var(--color-surface);
+  border: none;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-card-soft);
+  padding: clamp(24px, 5vw, 36px) clamp(20px, 4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 3vw, 24px);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition:
+    box-shadow var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out);
+}
+
+.hero-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* 猫咪：柔和粉霞渐变 */
+.hero-card.cat {
+  background: linear-gradient(170deg, #FCE4EC 0%, #FFF0F3 35%, #FFFFFF 75%);
+}
+
+/* 狗狗：温暖金麦渐变 */
+.hero-card.dog {
+  background: linear-gradient(170deg, #FFF8E8 0%, #FFF3DC 35%, #FFFFFF 75%);
+}
+
+/* 装饰性光晕（左上角） */
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: -30px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.hero-card.cat::before {
+  background: radial-gradient(circle, var(--color-cat) 0%, transparent 70%);
+}
+
+.hero-card.dog::before {
+  background: radial-gradient(circle, var(--color-dog) 0%, transparent 70%);
+}
+
+.hero-avatar {
+  width: var(--hero-avatar-size);
+  height: var(--hero-avatar-size);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 0 0 6px rgba(255, 255, 255, 0.6);
+  position: relative;
+  z-index: 1;
+}
+
+.hero-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-avatar.cat { background: linear-gradient(135deg, #FAD0D8, var(--color-cat)); }
+.hero-avatar.dog { background: linear-gradient(135deg, #FDE8C8, var(--color-dog)); }
+
+.hero-avatar-icon {
+  font-size: 2.8rem;
+  color: #fff;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.12));
+}
+
+.hero-name {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.4px;
+  line-height: var(--line-height-tight);
+  position: relative;
+  z-index: 1;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: clamp(20px, 4vw, 36px);
+  width: 100%;
+  padding-top: clamp(8px, 2vw, 14px);
+  position: relative;
+  z-index: 1;
+}
+
+.hero-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 56px;
+}
+
+.hero-stat-value {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.3px;
+}
+
+.hero-stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  font-weight: var(--font-weight-medium);
 }
 
 /* =====================================================================
@@ -756,7 +884,7 @@ body {
 
 .health-stat-label {
   font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
+  color: #999999;
   margin-top: 4px;
 }
 
@@ -1393,7 +1521,7 @@ body {
 
 .days-label {
   font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
+  color: #999999;
   margin-top: 4px;
 }
 
@@ -1452,7 +1580,7 @@ body {
 
 .medical-date {
   font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
+  color: #999999;
 }
 
 .medical-status-tag {
@@ -1532,9 +1660,77 @@ body {
   font-size: var(--font-size-sm);
 }
 
-/* =====================================================================
-   十九、便便图鉴选择器
-   ===================================================================== */
+/* 排便打卡 — 视觉化选项卡片（CSS Grid 方块微型卡片） */
+.visual-radio-group {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.visual-radio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 8px;
+  min-height: 80px;
+  background: var(--color-bg-warm);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-normal) var(--ease-standard),
+    background var(--duration-normal) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.visual-radio:hover {
+  background: #FFFFFF;
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.visual-radio.active {
+  background: rgba(255, 123, 92, 0.1);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-glow);
+  animation: visualRadioPop 150ms var(--ease-spring);
+}
+
+@keyframes visualRadioPop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+.visual-radio:active {
+  transform: scale(0.96);
+}
+
+.visual-radio-emoji {
+  font-size: 1.8rem;
+  transition: transform 300ms var(--ease-spring);
+}
+
+.visual-radio.active .visual-radio-emoji {
+  transform: scale(1.2);
+}
+
+.visual-radio-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: #999999;
+  text-align: center;
+}
+
+.visual-radio.active .visual-radio-label {
+  color: var(--color-primary-dark);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* 保留旧选择器兼容 */
 .poop-selector {
   display: flex;
   gap: 10px;
@@ -2483,7 +2679,7 @@ body {
 .breed-selector-sheet {
   width: 100%;
   max-width: var(--max-width);
-  max-height: 75vh;
+  max-height: 82vh;
   display: flex;
   flex-direction: column;
   background: var(--color-surface-glass);
@@ -2523,11 +2719,11 @@ body {
 }
 
 .breed-selector-title {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .breed-search-wrap {
@@ -2538,9 +2734,9 @@ body {
 
 .breed-search-icon {
   position: absolute;
-  left: 14px;
+  left: 16px;
   color: var(--color-text-placeholder);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   pointer-events: none;
   z-index: 1;
   transition: color var(--duration-normal) var(--ease-standard);
@@ -2548,10 +2744,10 @@ body {
 
 .breed-search-input {
   width: 100%;
-  min-height: 44px;
-  padding: 10px 14px 10px 38px;
+  min-height: 48px;
+  padding: 12px 16px 12px 42px;
   font-family: var(--font-family);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-md);
   color: var(--color-text-primary);
   background: var(--color-bg-warm);
   border: 1.5px solid var(--color-border);
@@ -2584,20 +2780,20 @@ body {
 .breed-selector-group { margin-bottom: 4px; }
 
 .breed-selector-group-label {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-placeholder);
   text-transform: uppercase;
-  letter-spacing: 1px;
-  padding: 8px 12px 4px;
+  letter-spacing: 1.5px;
+  padding: 12px 16px 6px;
 }
 
 .breed-selector-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 14px;
-  min-height: 48px;
+  gap: 14px;
+  padding: 16px 16px;
+  min-height: 56px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition:
@@ -2623,7 +2819,7 @@ body {
 }
 
 .breed-selector-item-name {
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-md);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-primary);
 }
@@ -2634,7 +2830,7 @@ body {
 }
 
 .breed-selector-item-size {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: var(--font-weight-medium);
   padding: 2px 8px;
   border-radius: var(--radius-full);
@@ -2648,16 +2844,31 @@ body {
   color: var(--color-primary-dark);
 }
 
+.breed-selector-item-emoji {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease-spring);
+}
+
+.breed-selector-item:hover .breed-selector-item-emoji {
+  transform: scale(1.15);
+}
+
+.breed-selector-item.selected .breed-selector-item-emoji {
+  transform: scale(1.1);
+}
+
 .breed-selector-check {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: transparent;
+  background: var(--color-bg-warm);
   transition:
     background var(--duration-normal) var(--ease-standard),
     color var(--duration-normal) var(--ease-standard),
@@ -2737,7 +2948,18 @@ body {
     padding: clamp(20px, 3.5vw, 28px);
   }
 
-  .card:hover { transform: translateY(-1px); }
+  .card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  }
+
+  .hero-card {
+    padding: clamp(32px, 5vw, 48px) clamp(24px, 4vw, 40px);
+  }
+
+  .hero-stats {
+    gap: clamp(28px, 5vw, 48px);
+  }
 
   .quick-actions-grid {
     grid-template-columns: repeat(4, 1fr);
@@ -2804,8 +3026,13 @@ body {
   }
 
   body {
-    background: #fff;
+    background: #FFFFFF;
     padding-bottom: 0;
+  }
+
+  .card {
+    box-shadow: none;
+    border-radius: 0;
   }
 }
 

@@ -144,6 +144,36 @@ const BREED_DATABASE = {
       dietNeeds: '卷毛猫皮肤油脂分泌旺盛，需高Omega-3/6配方维护皮肤。代谢率偏高，推荐蛋白质≥36%的高能粮。少量多餐避免皮肤过度出油。'
     },
     {
+      id: 'british_shorthair_silver', name: '银渐层', size: '中型',
+      healthRisks: ['肥厚性心肌病（HCM）', '肥胖倾向', '多囊肾（PKD）低风险'],
+      dietNeeds: '英短银渐层系易发胖体质，需控制碳水化合物摄入。推荐中蛋白（32-35%）、低脂配方。被毛浓密需定期梳毛并补充Omega-3维护毛发光泽。'
+    },
+    {
+      id: 'orange_tabby', name: '橘猫', size: '中型',
+      healthRisks: ['肥胖（食量大）', '泌尿系统问题（公猫高发）', '口腔牙龈炎'],
+      dietNeeds: '⚠️ 橘猫食欲旺盛极易发胖！务必控制每日摄入热量，推荐高蛋白（≥35%）配方增加饱腹感。保证充足饮水预防泌尿问题。公猫需特别关注尿道健康。'
+    },
+    {
+      id: 'british_blue', name: '蓝猫', size: '中型',
+      healthRisks: ['肥厚性心肌病（HCM）', '肥胖倾向', '先天性白内障'],
+      dietNeeds: '蓝灰色英短体格健壮但易发胖。推荐中高蛋白（32-36%）、中脂配方。短毛易打理但掉毛量不小，定期梳理有助于减少毛球。'
+    },
+    {
+      id: 'chinchilla_persian', name: '金吉拉', size: '中小型',
+      healthRisks: ['多囊肾病（PKD）', '短头颅呼吸道综合征', '泪痕问题', '毛球症'],
+      dietNeeds: '人工培育品种，长毛浓密需极高Omega-3/6摄入维持被毛。扁平脸需特殊颗粒形状方便进食。添加纤维素/化毛膏定期排毛。眼睛日常需清洁护理。'
+    },
+    {
+      id: 'munchkin', name: '曼基康', size: '小型',
+      healthRisks: ['脊柱前凸（遗传）', '漏斗胸', '关节问题（短腿承重）'],
+      dietNeeds: '短腿品种活动量较大但需严格控重——超重会严重增加短腿关节负担！推荐高蛋白小颗粒粮，添加葡萄糖胺/软骨素支持关节健康。'
+    },
+    {
+      id: 'singapura', name: '新加坡猫', size: '小型',
+      healthRisks: ['整体健康，遗传病较少', '丙酮酸激酶缺乏症（PK Deficiency）'],
+      dietNeeds: '体型最小的家猫品种之一，代谢率高。推荐高蛋白（≥38%）高能小颗粒粮。少量多餐维持能量，注意保暖。'
+    },
+    {
       id: 'other_cat', name: '其他猫咪品种', size: '中型',
       healthRisks: ['因品种而异，建议定期体检'],
       dietNeeds: '根据猫咪体型、活动量和健康状况选择优质全价猫粮。核心原则：高动物蛋白、低碳水、充足水分。建议咨询兽医获取个性化方案。'
@@ -226,6 +256,41 @@ const BREED_DATABASE = {
       dietNeeds: '体型最小的犬种，代谢极快需高能量密度饮食。幼犬期尤其需防低血糖（每日4-5餐）。老年期关注心脏健康成分（牛磺酸、辅酶Q10）。'
     },
     {
+      id: 'schnauzer', name: '雪纳瑞', size: '小型',
+      healthRisks: ['胰腺炎高风险', '皮肤过敏', '膀胱结石', '进行性视网膜萎缩'],
+      dietNeeds: '易发胰腺炎，必须严格控制脂肪摄入（≤12%）。推荐低脂高纤维配方，定时定量喂食。小型雪纳瑞颗粒需小，注意口腔护理和定期洁牙。'
+    },
+    {
+      id: 'alaskan_malamute', name: '阿拉斯加', size: '大型',
+      healthRisks: ['髋关节发育不良', '白内障', '胃扭转', '甲状腺功能减退'],
+      dietNeeds: '极地工作犬后代，需高蛋白（≥28%）高能配方。⚠️ 每日分2-3餐喂食，餐后1小时禁剧烈运动防胃扭转。换毛季需额外补充Omega-3。'
+    },
+    {
+      id: 'rottweiler', name: '罗威纳', size: '大型',
+      healthRisks: ['髋/肘关节发育不良', '骨肉瘤', '胃扭转', '主动脉瓣狭窄'],
+      dietNeeds: '大型护卫犬需高蛋白优质配方支持肌肉。幼犬期严格控制生长速度保护骨骼。添加葡萄糖胺/软骨素护关节。每日分餐防胃扭转。'
+    },
+    {
+      id: 'doberman', name: '杜宾', size: '大型',
+      healthRisks: ['扩张型心肌病（DCM）高风险', '髋关节发育不良', '冯·维勒布兰德病（vWD）', '甲状腺功能减退'],
+      dietNeeds: 'DCM高风险品种，需额外补充牛磺酸、左旋肉碱。推荐无谷高蛋白配方，避免含豆类比例过高的粮（可能与DCM相关）。定期心脏超声筛查。'
+    },
+    {
+      id: 'chow_chow', name: '松狮', size: '中型',
+      healthRisks: ['髋/肘关节发育不良', '眼睑内翻', '皮肤褶皱感染', '甲状腺功能减退'],
+      dietNeeds: '被毛极其浓密，需高Omega-3/6配方维护皮肤和被毛。易发胖需控制热量。夏季需格外防中暑，保持凉爽通风环境。'
+    },
+    {
+      id: 'pug', name: '巴哥', size: '小型',
+      healthRisks: ['短头颅呼吸道综合征（严重）', '角膜溃疡/眼病', '皮肤褶皱感染', '肥胖', '脑炎'],
+      dietNeeds: '极易发胖+呼吸困难双重风险，必须极其严格控重！推荐超小颗粒低脂配方。少食多餐减肠胃负担。夏季必须开空调防中暑。'
+    },
+    {
+      id: 'maltese', name: '马尔济斯', size: '小型',
+      healthRisks: ['髌骨脱位', '牙齿问题高发', '气管塌陷', '白色犬颤抖综合征'],
+      dietNeeds: '超小型犬代谢率高，需高能高蛋白微型颗粒。长毛需每日梳理+Omega-3维护。牙齿脆弱需定期洁牙。注意保暖维持体温。'
+    },
+    {
       id: 'other_dog', name: '其他狗狗品种', size: '中型',
       healthRisks: ['因品种而异，建议定期体检'],
       dietNeeds: '根据狗狗的体型、年龄、活动量和健康状况选择对应的优质犬粮。核心原则：均衡蛋白脂肪比、适量碳水、充足水分。咨询兽医获取个性化方案。'
@@ -259,6 +324,60 @@ const BREED_DATA = {
   get cat() { return getBreedNames('cat'); },
   get dog() { return getBreedNames('dog'); }
 };
+
+// =====================================================================
+// 品种名称常量（独立暴露，供选择器与下拉菜单直接引用）
+// =====================================================================
+const CAT_BREEDS = [
+  { name: '中华田园猫', size: '中型' },
+  { name: '英国短毛猫', size: '中型' },
+  { name: '美国短毛猫', size: '中型' },
+  { name: '布偶猫', size: '大型' },
+  { name: '暹罗猫', size: '中小型' },
+  { name: '波斯猫', size: '中型' },
+  { name: '缅因猫', size: '大型' },
+  { name: '苏格兰折耳猫', size: '中型' },
+  { name: '异国短毛猫', size: '中型' },
+  { name: '斯芬克斯猫', size: '中小型' },
+  { name: '孟加拉豹猫', size: '中型' },
+  { name: '俄罗斯蓝猫', size: '中型' },
+  { name: '挪威森林猫', size: '大型' },
+  { name: '阿比西尼亚猫', size: '中小型' },
+  { name: '德文卷毛猫', size: '中小型' },
+  { name: '银渐层', size: '中型' },
+  { name: '橘猫', size: '中型' },
+  { name: '蓝猫', size: '中型' },
+  { name: '金吉拉', size: '中小型' },
+  { name: '曼基康', size: '小型' },
+  { name: '新加坡猫', size: '小型' },
+  { name: '其他猫咪品种', size: '中型' }
+];
+
+const DOG_BREEDS = [
+  { name: '中华田园犬', size: '中型' },
+  { name: '金毛寻回犬', size: '大型' },
+  { name: '拉布拉多', size: '大型' },
+  { name: '柯基', size: '中小型' },
+  { name: '柴犬', size: '中型' },
+  { name: '泰迪/贵宾', size: '中小型' },
+  { name: '比熊', size: '小型' },
+  { name: '博美', size: '小型' },
+  { name: '哈士奇', size: '大型' },
+  { name: '萨摩耶', size: '大型' },
+  { name: '边境牧羊犬', size: '中型' },
+  { name: '法国斗牛犬', size: '中小型' },
+  { name: '德国牧羊犬', size: '大型' },
+  { name: '约克夏', size: '小型' },
+  { name: '吉娃娃', size: '小型' },
+  { name: '雪纳瑞', size: '小型' },
+  { name: '阿拉斯加', size: '大型' },
+  { name: '罗威纳', size: '大型' },
+  { name: '杜宾', size: '大型' },
+  { name: '松狮', size: '中型' },
+  { name: '巴哥', size: '小型' },
+  { name: '马尔济斯', size: '小型' },
+  { name: '其他狗狗品种', size: '中型' }
+];
 
 // =====================================================================
 // 二、增强 DataService（支持医疗记录、日常打卡、异步 API 封装）
@@ -856,6 +975,7 @@ class DashboardView extends BaseView {
     }
 
     this.wrapper.innerHTML = `
+      ${this.#renderHeroCard(currentPet, dailyLogs)}
       ${this.#renderCarousel(pets, currentPet)}
       ${this.#renderHealthSummary(currentPet, dailyLogs)}
       ${this.#renderIntelligence(currentPet, dailyLogs)}
@@ -878,6 +998,68 @@ class DashboardView extends BaseView {
         <button class="btn btn-primary" id="createFirstPetBtn" style="max-width:240px;margin:0 auto;">
           <i class="fa-solid fa-heart-circle-plus"></i> 创建第一个档案
         </button>
+      </div>
+    `;
+  }
+
+  #renderHeroCard(pet, dailyLogs) {
+    if (!pet) return '';
+    const isCat = pet.type === 'cat';
+    const typeClass = isCat ? 'cat' : 'dog';
+    const avatarIcon = isCat ? 'fa-cat' : 'fa-dog';
+    const petEmoji = isCat ? '🐱' : '🐶';
+    const typeLabel = isCat ? '猫咪' : '狗狗';
+
+    // 关键指标
+    const latestWeight = this.#getLatestWeight(pet);
+    const riskScore = HealthIntelligence.calculateRiskScore(pet);
+    let riskColor, riskLabel;
+    if (riskScore.level === 'high') {
+      riskColor = 'var(--color-danger)';
+      riskLabel = '高风险';
+    } else if (riskScore.level === 'medium') {
+      riskColor = 'var(--color-warning)';
+      riskLabel = '中风险';
+    } else {
+      riskColor = 'var(--color-success)';
+      riskLabel = '低风险';
+    }
+    const todayLog = pet.dailyLogs?.[todayStr()];
+    const todayWater = todayLog?.water || 0;
+
+    return `
+      <div class="hero-card ${typeClass}">
+        <div class="hero-avatar ${typeClass}">
+          ${pet.avatar
+            ? `<img src="${escapeHTML(pet.avatar)}" alt="${escapeHTML(pet.name)}">`
+            : `<i class="fa-solid ${avatarIcon} hero-avatar-icon"></i>`
+          }
+        </div>
+        <div class="hero-name">${petEmoji} ${escapeHTML(pet.name)}</div>
+        <div class="hero-meta">
+          <span class="pet-badge ${isCat ? 'type-cat' : 'type-dog'}"><i class="fa-solid ${avatarIcon}"></i> ${typeLabel}</span>
+          ${pet.breed ? `<span class="pet-badge breed-badge">${escapeHTML(pet.breed)}</span>` : ''}
+          ${pet.birthday ? `<span class="pet-badge age-badge"><i class="fa-solid fa-cake-candles"></i> ${this.#calcAge(pet.birthday)}</span>` : `<span class="pet-badge age-badge"><i class="fa-solid fa-cake-candles"></i> ${pet.age} 月龄</span>`}
+          ${pet.sensitiveStomach ? '<span class="pet-badge sensitive-badge"><i class="fa-solid fa-heart-circle-exclamation"></i> 肠胃敏感</span>' : ''}
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="hero-stat-value" style="color:var(--color-info);">${latestWeight ? latestWeight + 'kg' : '--'}</div>
+            <div class="hero-stat-label">最新体重</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-value" style="color:var(--color-warning);">${todayWater}ml</div>
+            <div class="hero-stat-label">今日饮水</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-value" style="color:${riskColor};">${riskScore.score}</div>
+            <div class="hero-stat-label">${riskLabel}</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-value" style="color:var(--color-primary);">${this.#countUpcomingMedical(pet)}</div>
+            <div class="hero-stat-label">待办医疗</div>
+          </div>
+        </div>
       </div>
     `;
   }
@@ -1333,6 +1515,7 @@ class ProfileView extends BaseView {
     const activeTab = params.tab || 'profile';
 
     this.wrapper.innerHTML = `
+      ${this.#renderHeroCard(currentPet)}
       ${this.#renderPetSwitcher(pets, currentPet)}
       ${this.#renderProfileSection(currentPet)}
       ${this.#renderMedicalSection(currentPet, activeTab)}
@@ -1341,6 +1524,57 @@ class ProfileView extends BaseView {
     `;
 
     this.#bindEvents(currentPet, activeTab);
+  }
+
+  #renderHeroCard(pet) {
+    if (!pet) return '';
+    const isCat = pet.type === 'cat';
+    const typeClass = isCat ? 'cat' : 'dog';
+    const avatarIcon = isCat ? 'fa-cat' : 'fa-dog';
+    const petEmoji = isCat ? '🐱' : '🐶';
+
+    return `
+      <div class="hero-card ${typeClass}">
+        <div class="hero-avatar ${typeClass}">
+          ${pet.avatar
+            ? `<img src="${escapeHTML(pet.avatar)}" alt="${escapeHTML(pet.name)}">`
+            : `<i class="fa-solid ${avatarIcon} hero-avatar-icon"></i>`
+          }
+        </div>
+        <div class="hero-name">${petEmoji} ${escapeHTML(pet.name)}</div>
+        <div class="hero-meta">
+          <span class="pet-badge ${isCat ? 'type-cat' : 'type-dog'}"><i class="fa-solid ${avatarIcon}"></i> ${isCat ? '猫咪' : '狗狗'}</span>
+          ${pet.breed ? `<span class="pet-badge breed-badge">${escapeHTML(pet.breed)}</span>` : ''}
+          ${pet.birthday ? `<span class="pet-badge age-badge"><i class="fa-solid fa-cake-candles"></i> ${this.#calcAge(pet.birthday)}</span>` : `<span class="pet-badge age-badge"><i class="fa-solid fa-cake-candles"></i> ${pet.age} 月龄</span>`}
+          ${pet.sensitiveStomach ? '<span class="pet-badge sensitive-badge"><i class="fa-solid fa-heart-circle-exclamation"></i> 肠胃敏感</span>' : ''}
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="hero-stat-value" style="color:var(--color-primary);">${pet.birthday ? daysBetween(pet.birthday, new Date()) : '--'}</div>
+            <div class="hero-stat-label">🐣 出生天数</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-value" style="color:var(--color-info);">${pet.meetingDay ? daysBetween(pet.meetingDay, new Date()) : '--'}</div>
+            <div class="hero-stat-label">💕 相遇天数</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-value" style="color:var(--color-warning);">${pet.birthday ? this.#calcAge(pet.birthday) : pet.age + '个月'}</div>
+            <div class="hero-stat-label">当前年龄</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /** ProfileView 的年龄计算辅助 */
+  #calcAge(birthday) {
+    const days = daysBetween(birthday, new Date());
+    if (days < 30) return `${days}天`;
+    const months = Math.floor(days / 30);
+    if (months < 12) return `${months}个月`;
+    const years = Math.floor(months / 12);
+    const remMonths = months % 12;
+    return remMonths > 0 ? `${years}岁${remMonths}个月` : `${years}岁`;
   }
 
   #renderPetSwitcher(pets, currentPet) {
@@ -2060,11 +2294,11 @@ class DailyLogView extends BaseView {
           <h2 class="card-title"><i class="fa-solid fa-toilet-paper card-title-icon"></i>便便图鉴</h2>
           <p class="card-desc">记录今日便便状态</p>
         </div>
-        <div class="poop-selector" id="poopSelector">
+        <div class="visual-radio-group" id="poopSelector">
           ${options.map(opt => `
-            <div class="poop-option ${currentPoop === opt.type ? 'selected' : ''}" data-poop="${opt.type}">
-              <span class="poop-emoji">${opt.emoji}</span>
-              <span class="poop-label">${opt.label}</span>
+            <div class="visual-radio ${currentPoop === opt.type ? 'active' : ''}" data-poop="${opt.type}">
+              <span class="visual-radio-emoji">${opt.emoji}</span>
+              <span class="visual-radio-label">${opt.label}</span>
             </div>
           `).join('')}
         </div>
@@ -2086,11 +2320,15 @@ class DailyLogView extends BaseView {
     }
 
     return `
-      <div class="alert-card alert-${severity}" style="margin-bottom:12px;">
-        <i class="fa-solid ${icon} alert-icon"></i>
-        <div class="alert-content">
-          <div class="alert-title">📊 便便趋势分析</div>
-          <div class="alert-desc">${escapeHTML(pattern.description)}</div>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><i class="fa-solid fa-chart-simple card-title-icon"></i>便便趋势分析</h2>
+        </div>
+        <div class="alert-card alert-${severity}">
+          <i class="fa-solid ${icon} alert-icon"></i>
+          <div class="alert-content">
+            <div class="alert-desc">${escapeHTML(pattern.description)}</div>
+          </div>
         </div>
       </div>
     `;
@@ -2290,13 +2528,15 @@ class DailyLogView extends BaseView {
 
   #renderSaveButton() {
     return `
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <button class="btn btn-primary" id="saveDailyLogBtn">
-          <i class="fa-solid fa-floppy-disk"></i> 保存今日记录
-        </button>
-        <button class="btn btn-outline" id="exportPdfBtn" style="width:100%;">
-          <i class="fa-solid fa-file-pdf"></i> 生成精美日记 (Export PDF)
-        </button>
+      <div class="card" style="padding:clamp(14px, 2.5vw, 20px);">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button class="btn btn-primary" id="saveDailyLogBtn">
+            <i class="fa-solid fa-floppy-disk"></i> 保存今日记录
+          </button>
+          <button class="btn btn-outline" id="exportPdfBtn" style="width:100%;">
+            <i class="fa-solid fa-file-pdf"></i> 生成精美日记 (Export PDF)
+          </button>
+        </div>
       </div>
     `;
   }
@@ -2316,10 +2556,10 @@ class DailyLogView extends BaseView {
     // 便便选择器
     const poopSelector = this.wrapper.querySelector('#poopSelector');
     if (poopSelector) {
-      poopSelector.querySelectorAll('.poop-option').forEach(opt => {
+      poopSelector.querySelectorAll('.visual-radio').forEach(opt => {
         opt.addEventListener('click', () => {
-          poopSelector.querySelectorAll('.poop-option').forEach(o => o.classList.remove('selected'));
-          opt.classList.add('selected');
+          poopSelector.querySelectorAll('.visual-radio').forEach(o => o.classList.remove('active'));
+          opt.classList.add('active');
         });
       });
     }
@@ -2488,7 +2728,7 @@ class DailyLogView extends BaseView {
         const weightVal = this.wrapper.querySelector('#weightInput')?.value;
         const weight = weightVal ? parseFloat(weightVal) : null;
 
-        const selectedPoop = this.wrapper.querySelector('.poop-option.selected');
+        const selectedPoop = this.wrapper.querySelector('.visual-radio.active');
         const poopType = selectedPoop ? selectedPoop.dataset.poop : null;
 
         const waterLabel = this.wrapper.querySelector('#waterAmountLabel');
@@ -2765,11 +3005,16 @@ function openBreedSelector(petType, currentBreed, onSelect) {
       `;
     }
 
-    // 有搜索词时直接列表，无搜索词时按分组展示
-    if (filter) {
-      return filteredBreeds.map(b => `
-        <div class="breed-selector-item ${b.name === currentBreed ? 'selected' : ''}"
-             data-breed="${escapeHTML(b.name)}">
+    // 渲染单个品种项（统一模板，44px+ 触控热区）
+    const renderBreedItem = (b) => {
+      const isSelected = b.name === currentBreed;
+      const breedIcon = petType === 'cat'
+        ? (b.name === '橘猫' ? '🐈' : '🐱')
+        : '🐶';
+      return `
+        <div class="breed-selector-item ${isSelected ? 'selected' : ''}"
+             data-breed="${escapeHTML(b.name)}" role="option" aria-selected="${isSelected}">
+          <span class="breed-selector-item-emoji">${breedIcon}</span>
           <div class="breed-selector-item-content">
             <span class="breed-selector-item-name">${escapeHTML(b.name)}</span>
             <span class="breed-selector-item-size">${b.size}</span>
@@ -2778,25 +3023,19 @@ function openBreedSelector(petType, currentBreed, onSelect) {
             <i class="fa-solid fa-check"></i>
           </div>
         </div>
-      `).join('');
+      `;
+    };
+
+    // 有搜索词时直接列表，无搜索词时按分组展示
+    if (filter) {
+      return filteredBreeds.map(renderBreedItem).join('');
     }
 
     // 分组展示
     return Object.keys(grouped).sort().map(g => `
       <div class="breed-selector-group">
         <div class="breed-selector-group-label">${g}</div>
-        ${grouped[g].map(b => `
-          <div class="breed-selector-item ${b.name === currentBreed ? 'selected' : ''}"
-               data-breed="${escapeHTML(b.name)}">
-            <div class="breed-selector-item-content">
-              <span class="breed-selector-item-name">${escapeHTML(b.name)}</span>
-              <span class="breed-selector-item-size">${b.size}</span>
-            </div>
-            <div class="breed-selector-check">
-              <i class="fa-solid fa-check"></i>
-            </div>
-          </div>
-        `).join('')}
+        ${grouped[g].map(renderBreedItem).join('')}
       </div>
     `).join('');
   }
